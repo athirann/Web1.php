@@ -16,3 +16,7 @@ Une fois inscrit, l'utilisateur peut créer ses playlists de tous genres. Il est
 - ainsi que supprimer, dupliquer des playslists
 
 ## Équipe du projet 
+
+- Athiram NAGATHUR
+- Tarehinho ZAABAY
+- Ricardo ALINDOR
