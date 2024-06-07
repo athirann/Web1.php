@@ -1,5 +1,6 @@
-# Nom du projet : Musik
+# Nom du projet : Appelle Musik
 
+Solgan : Appelez la Musik et elle sera là.
 Nous sommes ravis de vous présenter cette application dédiée à la musique de tous genres. Bienvenue sur le dépôt de Musik.
 
 ## Aperçu général
