@@ -10,7 +10,8 @@ class Artistes extends CI_Controller {
 		$this->load->helper('url');
 	}
 	public function index(){
-		$artistes = $this->model_music->getArtistes();
+		$query  = $this->input->get('query');
+		$artistes = $this->model_music->getArtistes($query);
 		$this->load->view('layout/header');
 		$this->load->view('artistes_list',['artistes'=>$artistes]);
 		$this->load->view('layout/footer');

@@ -10,7 +10,8 @@ class Chanson extends CI_Controller {
 		$this->load->helper('url');
 	}
 	public function index(){
-		$chanson = $this->model_music->getChanson();
+		$query  = $this->input->get('query');
+		$chanson = $this->model_music->getChanson($query);
 		$this->load->view('layout/header');
 		$this->load->view('chanson_list',['chanson'=>$chanson]);
 		$this->load->view('layout/footer');
