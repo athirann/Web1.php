@@ -58,3 +58,4 @@ $route['login/submit'] = 'login/submit';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
+$route['playlist/view_playlist/(:num)'] = 'playlist/view_playlist/$1';

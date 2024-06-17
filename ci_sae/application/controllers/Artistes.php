@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Artistes extends CI_Controller {
-
+	
 	public function __construct(){
 		parent::__construct();
 		$this->load->model('model_music');
@@ -16,6 +16,6 @@ class Artistes extends CI_Controller {
 		$this->load->view('artistes_list',['artistes'=>$artistes]);
 		$this->load->view('layout/footer');
 	}
-
+	
 }
 

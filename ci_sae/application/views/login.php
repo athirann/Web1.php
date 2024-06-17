@@ -2,12 +2,12 @@
 <?=validation_errors(); ?>
 <?=form_open('user/auth')?>
 
-  
-  <label for="email">Adresse mail</label>
-  <input type="email" id="email" name="email" placeholder="Email" value="<?=set_value('email')?>" required>
+
+<label for="email">Adresse mail</label>
+<input type="email" id="email" name="email" placeholder="Email" value="<?=set_value('email')?>" required>
 <div class="grid">
-	<label for="password">Password
-	<input type="password" id="password" name="password" placeholder="Password" value="<?=set_value('password')?>" required>
+<label for="password">Password
+<input type="password" id="password" name="password" placeholder="Password" value="<?=set_value('password')?>" required>
 </label>
 
 
@@ -22,7 +22,7 @@ echo anchor("https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=h
 ?>
 <br><br>
 
-  <!-- Button -->
-  <button type="submit">Connexion</button>
+
+<button type="submit">Connexion</button>
 
 </form>

@@ -1,20 +1,23 @@
-section.list
-{
-	display : flex;
-	justify-content : space-between;
-	flex-wrap:wrap;
-}
-section.list > div 
-{
-width : 30%;
-}
-section.list img {
-	display:inline-block;
 
+.album-item {
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
+
+.icon-links{
+    padding:   3px;
+    margin: 10px;
+}
+
+
 .short-text {
-	overflow: hidden;
-	white-space: nowrap;
-	text-overflow: ellipsis;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
+.delete-icon {
+    margin-left: auto;
+}

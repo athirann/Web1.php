@@ -1,35 +1,37 @@
 <section class="playlist-details">
-    <div class="playlist-content">
-        <h2>Playlist</h2>
-        <div class="playlist-songs">
-            <?php
-            echo "<table>";
-            echo "<tr>";
-            echo "<th>Titre</th>";
-            echo "<th>Artiste</th>";
-            echo "<th>Durée</th>";
-            echo "<th>Année</th>";
-            echo "</tr>";
-            foreach ($songs as $song) {
-                $duration = convertirSecondesEnMinutes($song->duration);
-                echo "<tr>";
-                echo "<td>{$song->songName}</td>";
-                echo "<td>{$song->artistName}</td>";
-                echo "<td>{$duration}</td>";
-                echo "<td>{$song->year}</td>";
-                //echo "<td><a href='" . site_url('playlist/remove_song/' . $playlist_id . '/' . $song->trackId) . "' onclick='return confirm(\"Confirmer la suppression de cette chanson ?\")'><i class='fas fa-trash'></i></a></td>";
-                echo "</tr>";
-            }
-            echo "</table>";
+<div class="playlist-content">
+<h2>Playlist</h2>
+<div class="playlist-songs">
+<?php
+echo "<table>";
+echo "<tr>";
+echo "<th>Titre</th>";
+echo "<th>Artiste</th>";
+echo "<th>Durée</th>";
+echo "<th>Année</th>";
+echo "<th></th>";
 
-            function convertirSecondesEnMinutes($secondes) {
-                $minutes = floor($secondes / 60);
-                $secondesRestantes = $secondes % 60;
-                return sprintf('%02d:%02d', $minutes, $secondesRestantes);
-            }
-            ?>
-        </div>
-    </div>
+echo "</tr>";
+foreach ($songs as $song) {
+    $duration = convertirSecondesEnMinutes($song->duration);
+    echo "<tr>";
+    echo "<td>{$song->songName}</td>";
+    echo "<td>{$song->artistName}</td>";
+    echo "<td>{$duration}</td>";
+    echo "<td>{$song->year}</td>";
+    echo "<td><a href='" . site_url('playlist/remove_song/' . $playlist_id . '/' . $song->trackId) . "' onclick='return confirm(\"Confirmer la suppression de cette chanson ?\")'><i class='fas fa-trash'></i></a></td>";             
+    echo "</tr>";
+}
+echo "</table>";
+
+function convertirSecondesEnMinutes($secondes) {
+    $minutes = floor($secondes / 60);
+    $secondesRestantes = $secondes % 60;
+    return sprintf('%02d:%02d', $minutes, $secondesRestantes);
+}
+?>
+</div>
+</div>
 </section>
 
 <style>
