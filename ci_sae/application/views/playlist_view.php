@@ -1,6 +1,9 @@
 <h5>Mes Playlists</h5>
 
-<?php echo anchor("playlist/create","Crée une playlist"); ?>
+<?php echo anchor("playlist/create","Crée une playlist vide "); ?>
+<br>
+<?php echo anchor("playlist/generatePlaylistByCriteria", " Crée une playlist Aléatoire"); ?>
+
 <br><br>
 <section class="list">
 <?php

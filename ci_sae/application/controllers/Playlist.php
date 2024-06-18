@@ -171,26 +171,80 @@ class Playlist extends CI_Controller {
     }
     
     
-    
-    public function view_playlist($playlist_id) {
-        if($this->session->userdata('logged_in')){
-        $songs = $this->model_music->getSongsFromPlaylist($playlist_id);
-        $this->load->view('layout/header');
-        $this->load->view('playlist_list', ['songs' => $songs, 'playlist_id' => $playlist_id]);
-        $this->load->view('layout/footer');
-        }
-        else {
-            redirect('user/auth'); 
-        }
-    }
-    
-    
     public function remove_song($playlist_id, $track_id) {
         $this->db->delete('playlist_songs', array('playlist_id' => $playlist_id, 'trackId' => $track_id));
         redirect('playlist/view_playlist/'.$playlist_id);
     }
     
     
-    
+    public function generatePlaylistByCriteria() {
+        $user_id = $this->session->userdata('user_id');
+        if (!$user_id) {
+            redirect('user/auth');
+        }
+
+        if ($this->input->server('REQUEST_METHOD') == 'POST') {
+            $this->form_validation->set_rules('playlist_name', 'Playlist Name', 'required');
+            $this->form_validation->set_rules('description', 'Description', 'required');
+            $this->form_validation->set_rules('genre', 'Genre', 'required');
+            $this->form_validation->set_rules('artist', 'Artist', 'required');
+            $this->form_validation->set_rules('num_songs', 'Number of Songs', 'required|integer|greater_than[0]');
+
+            if ($this->form_validation->run() == FALSE) {
+                $data['genres'] = $this->model_music->getGenres();
+                $data['artists'] = $this->model_music->getArtists();
+                $this->load->view('layout/header');
+                $this->load->view('generate_playlist_criteria', $data);
+                $this->load->view('layout/footer');
+            } else {
+                $playlist_name = $this->input->post('playlist_name');
+                $description = $this->input->post('description');
+                $genre = $this->input->post('genre');
+                $year = $this->input->post('year');
+                $artist = $this->input->post('artist');
+                $num_songs = $this->input->post('num_songs');
+
+                $this->model_music->createPlaylist($user_id, $playlist_name, $description);
+
+                $playlist_id = $this->db->insert_id();
+
+                $this->db->select('track.id as trackId');
+                $this->db->from('track');
+                $this->db->join('album', 'track.albumId = album.id');
+                $this->db->join('artist', 'album.artistId = artist.id');
+                $this->db->join('genre', 'album.genreId = genre.id');
+                $this->db->where('artist.name', $artist);
+                $this->db->where('genre.name', $genre);
+                $this->db->order_by('RAND()');
+                $this->db->limit($num_songs);
+                $query = $this->db->get();
+                $randomSongs = $query->result();
+
+                foreach ($randomSongs as $song) {
+                    $this->model_music->addSongToPlaylist($playlist_id, $song->trackId);
+                }
+
+                redirect('playlist/view_playlist/' . $playlist_id);
+            }
+        } else {
+            $data['genres'] = $this->model_music->getGenres();
+            $data['artists'] = $this->model_music->getArtists();
+            $this->load->view('layout/header');
+            $this->load->view('aléatoire_playlist', $data);
+            $this->load->view('layout/footer');
+        }
+    }
+
+    public function view_playlist($playlist_id) {
+        if($this->session->userdata('logged_in')){
+            $songs = $this->model_music->getSongsFromPlaylist($playlist_id);
+            $this->load->view('layout/header');
+            $this->load->view('playlist_list', ['songs' => $songs, 'playlist_id' => $playlist_id]);
+            $this->load->view('layout/footer');
+        }
+        else {
+            redirect('user/auth'); 
+        }
+    }
     
 }

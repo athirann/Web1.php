@@ -18,9 +18,8 @@ foreach($chanson as $chanson){
     echo "<a href='" . site_url('albums/select_playlist?track_id=' . $trackId) . "' class='btn-plus'>+</a>";
     echo "</header>";
     echo "<footer class='short-text'>";
-    echo isset($chanson->duration) ? "<p>Durée: {$chanson->duration}</p>" : "<p>Durée: Inconnue</p>";
-    echo isset($chanson->albumName) ? "<p>Album: {$chanson->albumName} ({$chanson->year})</p>" : "<p>Album: Inconnu </p>";
-    echo isset($chanson->artistName) ? "<p>Artistes: {$chanson->artistName}</p>" : "<p>Artistes: Inconnu</p>";
+    echo isset($chanson->albumName) ? "<p> {$chanson->albumName} ({$chanson->year})</p>" : "<p>Album: Inconnu </p>";
+    echo isset($chanson->artistName) ? "<p> {$chanson->artistName}</p>" : "<p>Artistes: Inconnu</p>";
     echo "</footer>";
     echo "</article></div>";
 }

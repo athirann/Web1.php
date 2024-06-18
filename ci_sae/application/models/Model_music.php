@@ -240,14 +240,6 @@ class Model_music extends CI_Model {
 		return $query->row();
 	}
 	
-	public function addSongToPlaylist($playlist_id, $track_id) {
-		$data = array(
-			'playlist_id' => $playlist_id,
-			'trackId' => $track_id
-		);
-		return $this->db->insert('playlist_songs', $data);
-	}
-	
 	public function getAttributPlayliste($playlist_id){
 		
 		$this->db->select('name as nom_playlist, description, user_id');
@@ -270,5 +262,28 @@ class Model_music extends CI_Model {
 		$query = $this->db->get();
 		return $query->result();
 	}
+
 	
+   
+	public function getGenres() {
+        $this->db->select('name');
+        $this->db->from('genre');
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    public function getArtists() {
+        $this->db->select('name');
+        $this->db->from('artist');
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    public function addSongToPlaylist($playlist_id, $track_id) {
+        $data = array(
+            'playlist_id' => $playlist_id,
+            'trackId' => $track_id
+        );
+        return $this->db->insert('playlist_songs', $data);
+    }
 }
