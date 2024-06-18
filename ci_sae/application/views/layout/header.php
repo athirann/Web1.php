@@ -28,31 +28,31 @@ href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
 <li>
 <?=anchor('albums','Albums');?>
 <div class="dropdown-content">
-<a href="?query=rock">Rock</a>
-<a href="?query=Pop">Pop</a>
-<a href="?query=Chanson%20Française">Française</a>
-<a href="?query=Metal">Metal</a>
-<a href="?query=Folk-Rock">Folk-Rock</a>
-<a href="?query=Hard%20Rock">Hard Rock</a>
-<a href="?query=Thrash%20Metal">Thrash Metal</a>
-<a href="?query=Stoner%20Rock">Stoner Rock</a>
-<a href="?query=Electronic">Electronic</a>
-<a href="?query=Alternative%20Rock">Alternative Rock</a>
-<a href="?query=Alternative">Alternative</a>
-<a href="?query=Southern%20Rock">Southern Rock</a>
-<a href="?query=Funk%20Metal">Funk Metal</a>
-<a href="?query=Swing">Swing</a>
-<a href="?query=Blues">Blues</a>
-<a href="?query=Gothic%20Rock">Gothic Rock</a>
-<a href="?query=Classic%20Rock">Classic Rock</a>
-<a href="?query=Indie">Indie</a>
-<a href="?query=Celtic">Celtic</a>
-<a href="?query=Funk">Funk</a>
-<a href="?query=Jazz">Jazz</a>
-<a href="?query=Punk%20Rock">Punk Rock</a>
-<a href="?query=Country">Country</a>
-<a href="?query=R%26B">R&B</a>
-<a href="?query=Hardcore">Hardcore</a>
+<a href="albums?query=rock">Rock</a>
+<a href="albums?query=Pop">Pop</a>
+<a href="albums?query=Chanson%20Française">Française</a>
+<a href="albums?query=Metal">Metal</a>
+<a href="albums?query=Folk-Rock">Folk-Rock</a>
+<a href="albums?query=Hard%20Rock">Hard Rock</a>
+<a href="albums?query=Thrash%20Metal">Thrash Metal</a>
+<a href="albums?query=Stoner%20Rock">Stoner Rock</a>
+<a href="albums?query=Electronic">Electronic</a>
+<a href="albums?query=Alternative%20Rock">Alternative Rock</a>
+<a href="albums?query=Alternative">Alternative</a>
+<a href="albums?query=Southern%20Rock">Southern Rock</a>
+<a href="albums?query=Funk%20Metal">Funk Metal</a>
+<a href="albums?query=Swing">Swing</a>
+<a href="albums?query=Blues">Blues</a>
+<a href="albums?query=Gothic%20Rock">Gothic Rock</a>
+<a href="albums?query=Classic%20Rock">Classic Rock</a>
+<a href="albums?query=Indie">Indie</a>
+<a href="albums?query=Celtic">Celtic</a>
+<a href="albums?query=Funk">Funk</a>
+<a href="albums?query=Jazz">Jazz</a>
+<a href="albums?query=Punk%20Rock">Punk Rock</a>
+<a href="albums?query=Country">Country</a>
+<a href="albums?query=R%26B">R&B</a>
+<a href="albums?query=Hardcore">Hardcore</a>
 </div>
 </li>
 <li><?=anchor('artistes','Artistes');?></li>

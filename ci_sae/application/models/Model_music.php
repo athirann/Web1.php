@@ -218,14 +218,43 @@ class Model_music extends CI_Model {
 			'name' => $name,
 			'description' => $description
 		);
-		
-		return $this->db->insert('playlists', $data);
+		$this->db->insert('playlists', $data);
+		return $this->db->insert_id();
 	}
 	
 	public function deletePlaylist($playlist_id) {
 		$this->db->delete('playlist_songs', array('playlist_id' => $playlist_id));
 		return $this->db->delete('playlists', array('playlist_id' => $playlist_id));
 	}
+
+
+
+	public function CreateRandomPlaylist($num_songs, $artist = '', $genre = ''){
+
+		$this->db->select('track.id as trackId');
+        $this->db->from('track');
+        $this->db->join('album', 'track.albumId = album.id');
+        $this->db->join('artist', 'album.artistId = artist.id');
+        $this->db->join('genre', 'album.genreId = genre.id');
+		if(!empty($artist)){
+			$this->db->where('artist.name', $artist);
+		}
+		if(!empty($genre)){
+			$this->db->where('genre.name', $genre);
+		}
+		$this->db->order_by('RAND()');
+        $this->db->limit($num_songs);
+
+		$query = $this->db->get();
+		return $query->result();
+
+
+
+	}
+
+
+
+
 	
 	public function removeSongFromPlaylist($playlist_id, $song_id) {
 		return $this->db->delete('playlist_song', array('playlist_id' => $playlist_id, 'trackId' => $song_id));
@@ -252,6 +281,7 @@ class Model_music extends CI_Model {
 	
 	
 	public function getSongsFromPlaylist($playlist_id) {
+		$this->db->distinct();
 		$this->db->select('track.id as trackId, song.name as songName, artist.name as artistName, track.duration, album.year');
 		$this->db->from('playlist_songs');
 		$this->db->join('track', 'playlist_songs.trackId = track.id');

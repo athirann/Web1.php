@@ -2,7 +2,7 @@
 
 <?php echo anchor("playlist/create","Crée une playlist vide "); ?>
 <br>
-<?php echo anchor("playlist/generatePlaylistByCriteria", " Crée une playlist Aléatoire"); ?>
+<?php echo anchor("playlist/playlist_aleatoire", " Crée une playlist Aléatoire"); ?>
 
 <br><br>
 <section class="list">

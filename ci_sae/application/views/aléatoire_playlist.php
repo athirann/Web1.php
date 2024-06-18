@@ -1,4 +1,4 @@
-<?php echo form_open('playlist/aléatoire_playlist'); ?>
+<?php echo form_open('playlist/playlist_aleatoire'); ?>
 
 <h2>Génerer une playlist aléatoirement</h2>
 
